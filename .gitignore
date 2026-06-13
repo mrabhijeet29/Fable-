@@ -1,0 +1,49 @@
+# Node.js
+node_modules/
+npm-debug.log
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment
+.env
+.env.*
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDEs
+.idea/
+.vscode/
+*.sublime-workspace
+*.sublime-project
+
+# Claude Code
+.claude/
+.claude.json
+.claude/settings.json
+.claude/settings.local.json
+
+# Logs
+logs/
+*.log
+
+# Exclude problematic sub-repos
+.openclaw/workspace/
+.codex/vendor_imports/skills/
+.hermes/hermes-agent/
+.openclaw/
+.openclaw-dev/
+.opencli/
+
+# Build
+/dist
+/build
+
+# Other
+*.tmp

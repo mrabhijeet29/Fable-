@@ -1,0 +1,1442 @@
+/* ==========================================================================
+   AGK Enterprises — Quantum Computer Software Platform
+   animations.css — Complete Animation Library
+   Version: 1.0.0  |  Author: AGK Enterprises Dev Team
+   Last Updated: 2026-06-10
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CSS Custom Properties (Animation Tokens)
+   -------------------------------------------------------------------------- */
+:root {
+  /* Durations */
+  --anim-duration-fast:     200ms;
+  --anim-duration-base:     400ms;
+  --anim-duration-slow:     800ms;
+  --anim-duration-xslow:    1600ms;
+
+  /* Common easing curves */
+  --ease-quantum:   cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-bounce:    cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-pulse:     cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  --ease-in-expo:   cubic-bezier(0.95, 0.05, 0.795, 0.035);
+  --ease-out-expo:  cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-glitch:    steps(1, end);
+
+  /* Brand colour references (used in animations) */
+  --color-violet:       #7c3aed;
+  --color-violet-light: #a78bfa;
+  --color-cyan:         #06b6d4;
+  --color-cyan-light:   #67e8f9;
+  --color-indigo:       #4f46e5;
+  --color-gold:         #f59e0b;
+  --color-green:        #10b981;
+  --color-red:          #ef4444;
+  --color-glow-violet:  rgba(124, 58, 237, 0.75);
+  --color-glow-cyan:    rgba(6, 182, 212, 0.75);
+  --color-glow-gold:    rgba(245, 158, 11, 0.65);
+}
+
+
+/* ==========================================================================
+   1.  @keyframes particleFloat
+       Particles rise upward with a lateral sine-like drift, fading out
+       as they reach the top of their travel.
+   ========================================================================== */
+@keyframes particleFloat {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(1);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  20% {
+    transform: translateY(-18vh) translateX(12px) scale(1.05);
+    opacity: 0.9;
+  }
+  35% {
+    transform: translateY(-32vh) translateX(-8px) scale(1.02);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-48vh) translateX(16px) scale(0.98);
+    opacity: 0.75;
+  }
+  65% {
+    transform: translateY(-62vh) translateX(-12px) scale(0.94);
+    opacity: 0.55;
+  }
+  80% {
+    transform: translateY(-76vh) translateX(6px) scale(0.90);
+    opacity: 0.35;
+  }
+  92% {
+    transform: translateY(-88vh) translateX(-4px) scale(0.85);
+    opacity: 0.12;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(0px) scale(0.80);
+    opacity: 0;
+  }
+}
+
+
+/* ==========================================================================
+   2.  @keyframes quantumPulse
+       Radial glow that breathes in and out — used on active qubit nodes.
+       Combines box-shadow scaling with opacity and slight transform.
+   ========================================================================== */
+@keyframes quantumPulse {
+  0% {
+    box-shadow:
+      0 0  6px 1px var(--color-glow-violet),
+      0 0 12px 2px rgba(124, 58, 237, 0.40),
+      0 0 24px 4px rgba(124, 58, 237, 0.15);
+    transform: scale(1);
+    opacity: 1;
+  }
+  15% {
+    box-shadow:
+      0 0 10px 3px var(--color-glow-violet),
+      0 0 22px 6px rgba(124, 58, 237, 0.50),
+      0 0 44px 8px rgba(124, 58, 237, 0.20);
+    transform: scale(1.04);
+    opacity: 0.95;
+  }
+  30% {
+    box-shadow:
+      0 0 18px 6px var(--color-glow-violet),
+      0 0 38px 12px rgba(124, 58, 237, 0.60),
+      0 0 72px 16px rgba(124, 58, 237, 0.25);
+    transform: scale(1.10);
+    opacity: 0.90;
+  }
+  50% {
+    box-shadow:
+      0 0 28px 10px rgba(167, 139, 250, 0.85),
+      0 0 60px 20px rgba(124, 58, 237, 0.65),
+      0 0 100px 30px rgba(79, 70, 229, 0.30);
+    transform: scale(1.15);
+    opacity: 0.85;
+  }
+  70% {
+    box-shadow:
+      0 0 18px 6px var(--color-glow-violet),
+      0 0 38px 12px rgba(124, 58, 237, 0.55),
+      0 0 72px 16px rgba(124, 58, 237, 0.22);
+    transform: scale(1.10);
+    opacity: 0.90;
+  }
+  85% {
+    box-shadow:
+      0 0 10px 3px var(--color-glow-violet),
+      0 0 22px 6px rgba(124, 58, 237, 0.45),
+      0 0 44px 8px rgba(124, 58, 237, 0.18);
+    transform: scale(1.04);
+    opacity: 0.95;
+  }
+  100% {
+    box-shadow:
+      0 0  6px 1px var(--color-glow-violet),
+      0 0 12px 2px rgba(124, 58, 237, 0.40),
+      0 0 24px 4px rgba(124, 58, 237, 0.15);
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+/* ==========================================================================
+   3.  @keyframes chakraRotate
+       Infinite clockwise rotation with a subtle pulsing border-color shift
+       — wraps around chakra / energy-node icons.
+   ========================================================================== */
+@keyframes chakraRotate {
+  0% {
+    transform: rotate(0deg) scale(1);
+    border-color: var(--color-violet);
+    filter: drop-shadow(0 0 6px var(--color-glow-violet));
+    opacity: 0.85;
+  }
+  12.5% {
+    transform: rotate(45deg) scale(1.03);
+    border-color: var(--color-indigo);
+    filter: drop-shadow(0 0 10px rgba(79, 70, 229, 0.80));
+    opacity: 0.90;
+  }
+  25% {
+    transform: rotate(90deg) scale(1.06);
+    border-color: var(--color-cyan);
+    filter: drop-shadow(0 0 14px var(--color-glow-cyan));
+    opacity: 0.95;
+  }
+  37.5% {
+    transform: rotate(135deg) scale(1.04);
+    border-color: var(--color-cyan-light);
+    filter: drop-shadow(0 0 10px rgba(103, 232, 249, 0.75));
+    opacity: 0.92;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.08);
+    border-color: var(--color-gold);
+    filter: drop-shadow(0 0 18px var(--color-glow-gold));
+    opacity: 1;
+  }
+  62.5% {
+    transform: rotate(225deg) scale(1.05);
+    border-color: var(--color-green);
+    filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.70));
+    opacity: 0.95;
+  }
+  75% {
+    transform: rotate(270deg) scale(1.06);
+    border-color: var(--color-cyan);
+    filter: drop-shadow(0 0 14px var(--color-glow-cyan));
+    opacity: 0.92;
+  }
+  87.5% {
+    transform: rotate(315deg) scale(1.03);
+    border-color: var(--color-indigo);
+    filter: drop-shadow(0 0  9px rgba(79, 70, 229, 0.70));
+    opacity: 0.88;
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    border-color: var(--color-violet);
+    filter: drop-shadow(0 0 6px var(--color-glow-violet));
+    opacity: 0.85;
+  }
+}
+
+
+/* ==========================================================================
+   4.  @keyframes circuitTrace
+       Draws SVG path strokes by animating stroke-dashoffset from the full
+       path length down to zero. Apply with stroke-dasharray set to the
+       total path length via JS or a CSS variable.
+   ========================================================================== */
+@keyframes circuitTrace {
+  0% {
+    stroke-dashoffset: var(--circuit-length, 1000);
+    stroke-opacity: 0;
+    filter: drop-shadow(0 0 0px transparent);
+  }
+  5% {
+    stroke-opacity: 0.6;
+  }
+  20% {
+    stroke-dashoffset: calc(var(--circuit-length, 1000) * 0.80);
+    stroke-opacity: 0.75;
+    filter: drop-shadow(0 0 4px var(--color-cyan));
+  }
+  40% {
+    stroke-dashoffset: calc(var(--circuit-length, 1000) * 0.60);
+    stroke-opacity: 0.85;
+    filter: drop-shadow(0 0 6px var(--color-cyan));
+  }
+  60% {
+    stroke-dashoffset: calc(var(--circuit-length, 1000) * 0.40);
+    stroke-opacity: 0.90;
+    filter: drop-shadow(0 0 8px var(--color-cyan-light));
+  }
+  80% {
+    stroke-dashoffset: calc(var(--circuit-length, 1000) * 0.20);
+    stroke-opacity: 0.95;
+    filter: drop-shadow(0 0 10px var(--color-cyan-light));
+  }
+  95% {
+    stroke-dashoffset: calc(var(--circuit-length, 1000) * 0.02);
+    stroke-opacity: 1;
+    filter: drop-shadow(0 0 12px var(--color-cyan));
+  }
+  100% {
+    stroke-dashoffset: 0;
+    stroke-opacity: 1;
+    filter: drop-shadow(0 0 6px var(--color-cyan));
+  }
+}
+
+
+/* ==========================================================================
+   5.  @keyframes blochSpin
+       Rotates the Bloch-sphere wireframe indicator; uses a 3-D perspective
+       tilt via rotateX + rotateY to simulate true spherical spin.
+   ========================================================================== */
+@keyframes blochSpin {
+  0% {
+    transform: rotateX(15deg) rotateY(0deg) rotateZ(0deg);
+    filter: drop-shadow(0 0 4px var(--color-violet-light));
+  }
+  10% {
+    transform: rotateX(20deg) rotateY(36deg) rotateZ(3deg);
+    filter: drop-shadow(0 0 6px var(--color-violet-light));
+  }
+  20% {
+    transform: rotateX(10deg) rotateY(72deg) rotateZ(-2deg);
+    filter: drop-shadow(0 0 8px var(--color-cyan-light));
+  }
+  30% {
+    transform: rotateX(18deg) rotateY(108deg) rotateZ(4deg);
+    filter: drop-shadow(0 0 10px var(--color-cyan));
+  }
+  40% {
+    transform: rotateX(8deg) rotateY(144deg) rotateZ(-3deg);
+    filter: drop-shadow(0 0 8px var(--color-cyan-light));
+  }
+  50% {
+    transform: rotateX(22deg) rotateY(180deg) rotateZ(0deg);
+    filter: drop-shadow(0 0 12px var(--color-gold));
+  }
+  60% {
+    transform: rotateX(12deg) rotateY(216deg) rotateZ(5deg);
+    filter: drop-shadow(0 0 8px var(--color-cyan-light));
+  }
+  70% {
+    transform: rotateX(19deg) rotateY(252deg) rotateZ(-4deg);
+    filter: drop-shadow(0 0 10px var(--color-violet-light));
+  }
+  80% {
+    transform: rotateX(9deg) rotateY(288deg) rotateZ(2deg);
+    filter: drop-shadow(0 0 7px var(--color-violet-light));
+  }
+  90% {
+    transform: rotateX(16deg) rotateY(324deg) rotateZ(-1deg);
+    filter: drop-shadow(0 0 5px var(--color-violet));
+  }
+  100% {
+    transform: rotateX(15deg) rotateY(360deg) rotateZ(0deg);
+    filter: drop-shadow(0 0 4px var(--color-violet-light));
+  }
+}
+
+
+/* ==========================================================================
+   6.  @keyframes dataStream
+       Scrolls a repeating binary/hex pattern background vertically,
+       simulating a live data feed. Apply to a ::before pseudo-element
+       with a generated tile background-image.
+   ========================================================================== */
+@keyframes dataStream {
+  0% {
+    background-position: 0% 0%;
+    opacity: 0.06;
+    filter: hue-rotate(0deg);
+  }
+  10% {
+    opacity: 0.10;
+  }
+  20% {
+    background-position: 0% 20%;
+    filter: hue-rotate(15deg);
+    opacity: 0.08;
+  }
+  30% {
+    background-position: 0% 30%;
+    opacity: 0.11;
+  }
+  40% {
+    background-position: 0% 40%;
+    filter: hue-rotate(30deg);
+    opacity: 0.07;
+  }
+  50% {
+    background-position: 0% 50%;
+    opacity: 0.12;
+    filter: hue-rotate(20deg);
+  }
+  60% {
+    background-position: 0% 60%;
+    opacity: 0.08;
+    filter: hue-rotate(10deg);
+  }
+  70% {
+    background-position: 0% 70%;
+    opacity: 0.10;
+    filter: hue-rotate(5deg);
+  }
+  80% {
+    background-position: 0% 80%;
+    opacity: 0.09;
+    filter: hue-rotate(25deg);
+  }
+  90% {
+    background-position: 0% 90%;
+    opacity: 0.11;
+    filter: hue-rotate(12deg);
+  }
+  100% {
+    background-position: 0% 100%;
+    opacity: 0.06;
+    filter: hue-rotate(0deg);
+  }
+}
+
+
+/* ==========================================================================
+   7.  @keyframes fadeInUp
+       Classic entrance — element slides upward while fading in.
+       Suitable for cards, panels, and modal content.
+   ========================================================================== */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(32px) scale(0.97);
+    filter: blur(2px);
+  }
+  20% {
+    opacity: 0.25;
+    transform: translateY(22px) scale(0.98);
+    filter: blur(1.5px);
+  }
+  40% {
+    opacity: 0.55;
+    transform: translateY(14px) scale(0.99);
+    filter: blur(1px);
+  }
+  65% {
+    opacity: 0.80;
+    transform: translateY(6px) scale(1.00);
+    filter: blur(0.4px);
+  }
+  80% {
+    opacity: 0.92;
+    transform: translateY(2px) scale(1.003);
+    filter: blur(0px);
+  }
+  92% {
+    opacity: 0.98;
+    transform: translateY(-1px) scale(1.001);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+    filter: blur(0px);
+  }
+}
+
+
+/* ==========================================================================
+   8.  @keyframes fadeInScale
+       Element scales up from 80% while fading in — used for dialogs,
+       tooltips, and contextual overlays.
+   ========================================================================== */
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.80) translateY(8px);
+    filter: blur(3px);
+  }
+  15% {
+    opacity: 0.20;
+    transform: scale(0.85) translateY(6px);
+    filter: blur(2.5px);
+  }
+  30% {
+    opacity: 0.45;
+    transform: scale(0.90) translateY(4px);
+    filter: blur(1.8px);
+  }
+  50% {
+    opacity: 0.70;
+    transform: scale(0.95) translateY(2px);
+    filter: blur(1px);
+  }
+  70% {
+    opacity: 0.88;
+    transform: scale(1.00) translateY(0px);
+    filter: blur(0.3px);
+  }
+  85% {
+    opacity: 0.96;
+    transform: scale(1.025) translateY(-1px);
+    filter: blur(0px);
+  }
+  93% {
+    opacity: 0.99;
+    transform: scale(1.008) translateY(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0px);
+    filter: blur(0px);
+  }
+}
+
+
+/* ==========================================================================
+   9.  @keyframes shimmer
+       Horizontal light-sweep used for skeleton loaders and loading states.
+       Animate a gradient background-position from left to right.
+   ========================================================================== */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+    opacity: 0.5;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  20% {
+    background-position: -140% center;
+    opacity: 0.85;
+  }
+  35% {
+    background-position: -70% center;
+    opacity: 1;
+  }
+  50% {
+    background-position: 0% center;
+    opacity: 1;
+  }
+  65% {
+    background-position: 70% center;
+    opacity: 1;
+  }
+  80% {
+    background-position: 140% center;
+    opacity: 0.85;
+  }
+  90% {
+    background-position: 180% center;
+    opacity: 0.65;
+  }
+  100% {
+    background-position: 200% center;
+    opacity: 0.5;
+  }
+}
+
+
+/* ==========================================================================
+   10. @keyframes glitchText
+       Quantum glitch effect using clip-path slices, colour-channel
+       offset transforms, and skew — mimics digital signal corruption.
+   ========================================================================== */
+@keyframes glitchText {
+  0% {
+    clip-path: inset(0% 0% 100% 0%);
+    transform: translate(0px, 0px) skewX(0deg);
+    opacity: 1;
+    color: inherit;
+  }
+  2% {
+    clip-path: inset(8% 0% 80% 0%);
+    transform: translate(-4px, 0px) skewX(-3deg);
+    opacity: 0.85;
+    color: var(--color-cyan-light);
+    text-shadow: 3px 0 var(--color-red), -3px 0 var(--color-cyan);
+  }
+  4% {
+    clip-path: inset(60% 0% 20% 0%);
+    transform: translate(5px, 1px) skewX(4deg);
+    opacity: 0.90;
+    color: var(--color-violet-light);
+    text-shadow: -4px 0 var(--color-cyan), 4px 0 var(--color-red);
+  }
+  6% {
+    clip-path: inset(30% 0% 55% 0%);
+    transform: translate(-3px, -1px) skewX(-2deg);
+    opacity: 0.95;
+    text-shadow: 2px 0 var(--color-violet), -2px 0 var(--color-green);
+  }
+  8% {
+    clip-path: inset(0% 0% 0% 0%);
+    transform: translate(0px, 0px) skewX(0deg);
+    opacity: 1;
+    color: inherit;
+    text-shadow: none;
+  }
+  /* --- quiet phase --- */
+  20% {
+    clip-path: inset(0% 0% 0% 0%);
+    transform: translate(0px, 0px);
+    opacity: 1;
+    text-shadow: none;
+  }
+  22% {
+    clip-path: inset(45% 0% 40% 0%);
+    transform: translate(6px, 0px) skewX(5deg);
+    opacity: 0.80;
+    color: var(--color-gold);
+    text-shadow: -6px 0 var(--color-red), 6px 0 var(--color-cyan);
+  }
+  23% {
+    clip-path: inset(15% 0% 70% 0%);
+    transform: translate(-5px, 2px) skewX(-4deg);
+    opacity: 0.75;
+    color: var(--color-cyan-light);
+    text-shadow: 5px 0 var(--color-violet), -5px 0 var(--color-gold);
+  }
+  24% {
+    clip-path: inset(70% 0% 10% 0%);
+    transform: translate(3px, -1px) skewX(2deg);
+    opacity: 0.88;
+    text-shadow: -3px 0 var(--color-green), 3px 0 var(--color-red);
+  }
+  26% {
+    clip-path: inset(0% 0% 0% 0%);
+    transform: translate(0px, 0px) skewX(0deg);
+    opacity: 1;
+    color: inherit;
+    text-shadow: none;
+  }
+  /* --- quiet phase 2 --- */
+  55% {
+    clip-path: inset(0% 0% 0% 0%);
+    transform: translate(0px, 0px);
+    opacity: 1;
+    text-shadow: none;
+  }
+  56% {
+    clip-path: inset(25% 0% 60% 0%);
+    transform: translate(-7px, 1px) skewX(-6deg);
+    opacity: 0.70;
+    color: var(--color-red);
+    text-shadow: 7px 0 var(--color-violet), -7px 0 var(--color-cyan);
+  }
+  57% {
+    clip-path: inset(55% 0% 30% 0%);
+    transform: translate(4px, -2px) skewX(3deg);
+    opacity: 0.82;
+    color: var(--color-cyan);
+    text-shadow: -4px 0 var(--color-gold), 4px 0 var(--color-green);
+  }
+  58% {
+    clip-path: inset(0% 0% 0% 0%);
+    transform: translate(0px, 0px) skewX(0deg);
+    opacity: 1;
+    color: inherit;
+    text-shadow: none;
+  }
+  100% {
+    clip-path: inset(0% 0% 0% 0%);
+    transform: translate(0px, 0px) skewX(0deg);
+    opacity: 1;
+    color: inherit;
+    text-shadow: none;
+  }
+}
+
+
+/* ==========================================================================
+   11. @keyframes orbitalPath
+       Circular orbital sweep — the element travels along a perfect circle
+       via paired translateX + rotate trick, simulating electron orbits.
+       Parent must have transform-style: preserve-3d set.
+   ========================================================================== */
+@keyframes orbitalPath {
+  0% {
+    transform: rotate(0deg) translateX(var(--orbit-radius, 60px)) rotate(0deg);
+    opacity: 0.6;
+    filter: drop-shadow(0 0 4px var(--color-cyan)) brightness(1.0);
+  }
+  10% {
+    transform: rotate(36deg) translateX(var(--orbit-radius, 60px)) rotate(-36deg);
+    opacity: 0.75;
+    filter: drop-shadow(0 0 6px var(--color-cyan-light)) brightness(1.1);
+  }
+  20% {
+    transform: rotate(72deg) translateX(var(--orbit-radius, 60px)) rotate(-72deg);
+    opacity: 0.90;
+    filter: drop-shadow(0 0 8px var(--color-cyan)) brightness(1.2);
+  }
+  25% {
+    transform: rotate(90deg) translateX(var(--orbit-radius, 60px)) rotate(-90deg);
+    opacity: 1.00;
+    filter: drop-shadow(0 0 10px var(--color-cyan-light)) brightness(1.3);
+  }
+  40% {
+    transform: rotate(144deg) translateX(var(--orbit-radius, 60px)) rotate(-144deg);
+    opacity: 0.88;
+    filter: drop-shadow(0 0 7px var(--color-violet-light)) brightness(1.15);
+  }
+  50% {
+    transform: rotate(180deg) translateX(var(--orbit-radius, 60px)) rotate(-180deg);
+    opacity: 0.65;
+    filter: drop-shadow(0 0 5px var(--color-violet)) brightness(0.95);
+  }
+  60% {
+    transform: rotate(216deg) translateX(var(--orbit-radius, 60px)) rotate(-216deg);
+    opacity: 0.55;
+    filter: drop-shadow(0 0 4px var(--color-indigo)) brightness(0.88);
+  }
+  75% {
+    transform: rotate(270deg) translateX(var(--orbit-radius, 60px)) rotate(-270deg);
+    opacity: 0.50;
+    filter: drop-shadow(0 0 3px var(--color-violet)) brightness(0.82);
+  }
+  85% {
+    transform: rotate(306deg) translateX(var(--orbit-radius, 60px)) rotate(-306deg);
+    opacity: 0.58;
+    filter: drop-shadow(0 0 5px var(--color-cyan)) brightness(0.92);
+  }
+  100% {
+    transform: rotate(360deg) translateX(var(--orbit-radius, 60px)) rotate(-360deg);
+    opacity: 0.6;
+    filter: drop-shadow(0 0 4px var(--color-cyan)) brightness(1.0);
+  }
+}
+
+
+/* ==========================================================================
+   12. @keyframes heartbeat
+       Double-tap scale pulse mimicking a cardiac rhythm — used on live
+       status dots and real-time feed indicators.
+   ========================================================================== */
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  5% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+  10% {
+    transform: scale(0.96);
+    opacity: 0.9;
+  }
+  15% {
+    transform: scale(1.30);
+    opacity: 1;
+  }
+  20% {
+    transform: scale(0.93);
+    opacity: 0.85;
+  }
+  26% {
+    transform: scale(1.05);
+    opacity: 0.95;
+  }
+  30% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  /* hold --- */
+  55% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  60% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  65% {
+    transform: scale(0.97);
+    opacity: 0.92;
+  }
+  70% {
+    transform: scale(1.28);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(0.94);
+    opacity: 0.88;
+  }
+  80% {
+    transform: scale(1.04);
+    opacity: 0.97;
+  }
+  85% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+/* ==========================================================================
+   13. @keyframes waveform
+       Oscillating height animation that simulates an audio/quantum
+       waveform — apply to a series of vertical bars with staggered
+       animation-delay values.
+   ========================================================================== */
+@keyframes waveform {
+  0% {
+    transform: scaleY(0.10);
+    opacity: 0.3;
+    background-color: var(--color-cyan);
+  }
+  8% {
+    transform: scaleY(0.35);
+    opacity: 0.55;
+  }
+  15% {
+    transform: scaleY(0.80);
+    opacity: 0.80;
+    background-color: var(--color-violet-light);
+  }
+  22% {
+    transform: scaleY(1.00);
+    opacity: 1;
+    background-color: var(--color-cyan-light);
+  }
+  28% {
+    transform: scaleY(0.70);
+    opacity: 0.85;
+  }
+  35% {
+    transform: scaleY(0.45);
+    opacity: 0.65;
+    background-color: var(--color-violet);
+  }
+  42% {
+    transform: scaleY(0.90);
+    opacity: 0.95;
+    background-color: var(--color-gold);
+  }
+  50% {
+    transform: scaleY(0.55);
+    opacity: 0.72;
+    background-color: var(--color-cyan);
+  }
+  58% {
+    transform: scaleY(0.30);
+    opacity: 0.48;
+  }
+  65% {
+    transform: scaleY(0.75);
+    opacity: 0.82;
+    background-color: var(--color-violet-light);
+  }
+  72% {
+    transform: scaleY(1.00);
+    opacity: 1;
+    background-color: var(--color-cyan-light);
+  }
+  80% {
+    transform: scaleY(0.60);
+    opacity: 0.78;
+  }
+  88% {
+    transform: scaleY(0.25);
+    opacity: 0.42;
+    background-color: var(--color-indigo);
+  }
+  94% {
+    transform: scaleY(0.15);
+    opacity: 0.35;
+  }
+  100% {
+    transform: scaleY(0.10);
+    opacity: 0.30;
+    background-color: var(--color-cyan);
+  }
+}
+
+
+/* ==========================================================================
+   14. @keyframes quantumEntangle
+       Animated connection line between two entangled elements. Applied to
+       an SVG line or a pseudo-element — the stroke travels from one node
+       to another with a flickering quantum-link appearance.
+   ========================================================================== */
+@keyframes quantumEntangle {
+  0% {
+    stroke-dashoffset: var(--entangle-length, 300);
+    stroke-opacity: 0;
+    stroke: var(--color-violet);
+    filter: drop-shadow(0 0 0px transparent);
+    stroke-width: 1;
+  }
+  8% {
+    stroke-opacity: 0.4;
+    stroke: var(--color-violet-light);
+    filter: drop-shadow(0 0 4px var(--color-violet));
+  }
+  20% {
+    stroke-dashoffset: calc(var(--entangle-length, 300) * 0.7);
+    stroke-opacity: 0.7;
+    stroke: var(--color-cyan);
+    filter: drop-shadow(0 0 8px var(--color-cyan));
+    stroke-width: 1.5;
+  }
+  35% {
+    stroke-dashoffset: calc(var(--entangle-length, 300) * 0.5);
+    stroke-opacity: 0.5;
+    stroke: var(--color-violet-light);
+    filter: drop-shadow(0 0 6px var(--color-violet-light));
+  }
+  50% {
+    stroke-dashoffset: calc(var(--entangle-length, 300) * 0.3);
+    stroke-opacity: 1;
+    stroke: var(--color-cyan-light);
+    filter: drop-shadow(0 0 12px var(--color-cyan-light));
+    stroke-width: 2;
+  }
+  65% {
+    stroke-dashoffset: calc(var(--entangle-length, 300) * 0.15);
+    stroke-opacity: 0.8;
+    stroke: var(--color-gold);
+    filter: drop-shadow(0 0 10px var(--color-gold));
+    stroke-width: 1.8;
+  }
+  80% {
+    stroke-dashoffset: calc(var(--entangle-length, 300) * 0.05);
+    stroke-opacity: 0.95;
+    stroke: var(--color-cyan);
+    filter: drop-shadow(0 0 8px var(--color-cyan));
+    stroke-width: 1.5;
+  }
+  92% {
+    stroke-dashoffset: 0;
+    stroke-opacity: 1;
+    stroke: var(--color-violet-light);
+    filter: drop-shadow(0 0 14px var(--color-violet));
+    stroke-width: 2;
+  }
+  /* hold + reverse flicker */
+  94% {
+    stroke-opacity: 0.3;
+    filter: drop-shadow(0 0 2px transparent);
+  }
+  96% {
+    stroke-opacity: 1;
+    filter: drop-shadow(0 0 14px var(--color-violet));
+  }
+  98% {
+    stroke-opacity: 0.5;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    stroke-opacity: 1;
+    stroke: var(--color-violet-light);
+    filter: drop-shadow(0 0 10px var(--color-violet));
+    stroke-width: 1.5;
+  }
+}
+
+
+/* ==========================================================================
+   15. @keyframes matrixRain
+       Vertical falling-character rain effect — apply to a column of
+       stacked glyphs or a canvas overlay. Animates position + opacity in
+       a waterfall pattern.
+   ========================================================================== */
+@keyframes matrixRain {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+    color: var(--color-green);
+    text-shadow: none;
+  }
+  5% {
+    opacity: 1;
+    color: #ffffff;
+    text-shadow: 0 0 10px var(--color-green), 0 0 20px var(--color-green);
+  }
+  15% {
+    transform: translateY(-70%);
+    color: var(--color-cyan-light);
+    text-shadow: 0 0 8px var(--color-cyan);
+    opacity: 0.95;
+  }
+  30% {
+    transform: translateY(-40%);
+    color: var(--color-green);
+    text-shadow: 0 0 6px var(--color-green);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(0%);
+    color: rgba(16, 185, 129, 0.80);
+    text-shadow: 0 0 4px rgba(16, 185, 129, 0.60);
+    opacity: 0.70;
+  }
+  65% {
+    transform: translateY(30%);
+    color: rgba(16, 185, 129, 0.55);
+    text-shadow: none;
+    opacity: 0.50;
+  }
+  80% {
+    transform: translateY(60%);
+    color: rgba(16, 185, 129, 0.30);
+    opacity: 0.28;
+  }
+  92% {
+    transform: translateY(88%);
+    opacity: 0.08;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+    color: transparent;
+    text-shadow: none;
+  }
+}
+
+
+/* ==========================================================================
+   16. @keyframes godRay
+       Expanding conic light-ray burst from a central origin point.
+       Uses clip-path + scale + opacity to grow and fade a radial beam.
+   ========================================================================== */
+@keyframes godRay {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+    filter: blur(0px) brightness(3);
+  }
+  5% {
+    opacity: 0.8;
+    filter: blur(1px) brightness(2.5);
+  }
+  15% {
+    transform: scale(0.25) rotate(5deg);
+    opacity: 0.75;
+    filter: blur(4px) brightness(2.2);
+  }
+  30% {
+    transform: scale(0.55) rotate(10deg);
+    opacity: 0.60;
+    filter: blur(8px) brightness(1.8);
+  }
+  45% {
+    transform: scale(0.80) rotate(15deg);
+    opacity: 0.45;
+    filter: blur(14px) brightness(1.5);
+  }
+  60% {
+    transform: scale(1.05) rotate(20deg);
+    opacity: 0.32;
+    filter: blur(20px) brightness(1.3);
+  }
+  75% {
+    transform: scale(1.30) rotate(25deg);
+    opacity: 0.20;
+    filter: blur(28px) brightness(1.1);
+  }
+  88% {
+    transform: scale(1.55) rotate(28deg);
+    opacity: 0.08;
+    filter: blur(36px) brightness(1.0);
+  }
+  100% {
+    transform: scale(1.80) rotate(30deg);
+    opacity: 0;
+    filter: blur(44px) brightness(1.0);
+  }
+}
+
+
+/* ==========================================================================
+   17. @keyframes hologram
+       Combines hue-rotate, brightness flicker, slight skew, and a
+       scan-line opacity pulse to produce a holographic display effect.
+   ========================================================================== */
+@keyframes hologram {
+  0% {
+    filter: hue-rotate(0deg) brightness(1.0) saturate(1.2);
+    transform: skewX(0deg) skewY(0deg);
+    opacity: 1;
+  }
+  8% {
+    filter: hue-rotate(15deg) brightness(1.3) saturate(1.6);
+    transform: skewX(0.4deg) skewY(0.1deg);
+    opacity: 0.92;
+  }
+  16% {
+    filter: hue-rotate(30deg) brightness(1.6) saturate(2.0);
+    transform: skewX(-0.3deg) skewY(0.2deg);
+    opacity: 0.96;
+  }
+  22% {
+    filter: hue-rotate(20deg) brightness(0.85) saturate(1.8);
+    transform: skewX(0.5deg) skewY(-0.15deg);
+    opacity: 0.78;
+  }
+  28% {
+    filter: hue-rotate(45deg) brightness(1.4) saturate(2.2);
+    transform: skewX(-0.6deg) skewY(0.3deg);
+    opacity: 0.94;
+  }
+  35% {
+    filter: hue-rotate(60deg) brightness(1.0) saturate(1.5);
+    transform: skewX(0deg) skewY(0deg);
+    opacity: 1;
+  }
+  42% {
+    filter: hue-rotate(80deg) brightness(1.5) saturate(1.9);
+    transform: skewX(0.3deg) skewY(-0.1deg);
+    opacity: 0.88;
+  }
+  50% {
+    filter: hue-rotate(100deg) brightness(1.2) saturate(2.0);
+    transform: skewX(-0.2deg) skewY(0.2deg);
+    opacity: 0.95;
+  }
+  58% {
+    filter: hue-rotate(130deg) brightness(0.9) saturate(1.7);
+    transform: skewX(0.6deg) skewY(-0.2deg);
+    opacity: 0.82;
+  }
+  65% {
+    filter: hue-rotate(155deg) brightness(1.3) saturate(2.1);
+    transform: skewX(-0.4deg) skewY(0.15deg);
+    opacity: 0.93;
+  }
+  72% {
+    filter: hue-rotate(175deg) brightness(1.7) saturate(2.4);
+    transform: skewX(0.2deg) skewY(0.05deg);
+    opacity: 0.98;
+  }
+  80% {
+    filter: hue-rotate(200deg) brightness(1.1) saturate(1.6);
+    transform: skewX(-0.5deg) skewY(-0.1deg);
+    opacity: 0.85;
+  }
+  88% {
+    filter: hue-rotate(240deg) brightness(1.4) saturate(1.9);
+    transform: skewX(0.3deg) skewY(0.2deg);
+    opacity: 0.92;
+  }
+  94% {
+    filter: hue-rotate(310deg) brightness(1.1) saturate(1.4);
+    transform: skewX(-0.1deg) skewY(0deg);
+    opacity: 0.97;
+  }
+  100% {
+    filter: hue-rotate(360deg) brightness(1.0) saturate(1.2);
+    transform: skewX(0deg) skewY(0deg);
+    opacity: 1;
+  }
+}
+
+
+/* ==========================================================================
+   18. Animation Utility Classes
+   ========================================================================== */
+
+/* ── .animate-pulse ─────────────────────────────────────────────────────── */
+.animate-pulse {
+  animation: quantumPulse 2.4s var(--ease-pulse) infinite;
+  will-change: box-shadow, transform, opacity;
+}
+
+/* ── .animate-float ─────────────────────────────────────────────────────── */
+.animate-float {
+  animation: particleFloat 8s var(--ease-out-expo) infinite;
+  will-change: transform, opacity;
+}
+
+/* ── .animate-glow ──────────────────────────────────────────────────────── */
+.animate-glow {
+  animation: quantumPulse 3s ease-in-out infinite alternate;
+  will-change: box-shadow, opacity;
+}
+
+/* ── .animate-spin-slow ─────────────────────────────────────────────────── */
+.animate-spin-slow {
+  animation: chakraRotate 12s linear infinite;
+  will-change: transform, filter;
+}
+
+/* ── .animate-heartbeat ─────────────────────────────────────────────────── */
+.animate-heartbeat {
+  animation: heartbeat 1.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* ── .animate-hologram ──────────────────────────────────────────────────── */
+.animate-hologram {
+  animation: hologram 5s linear infinite;
+  will-change: filter, transform, opacity;
+}
+
+/* ── Paused state (JS-toggle via .paused class) ─────────────────────────── */
+.animate-pulse.paused,
+.animate-float.paused,
+.animate-glow.paused,
+.animate-spin-slow.paused,
+.animate-heartbeat.paused,
+.animate-hologram.paused {
+  animation-play-state: paused;
+}
+
+/* ── Reduced-motion override ────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse,
+  .animate-float,
+  .animate-glow,
+  .animate-spin-slow,
+  .animate-heartbeat,
+  .animate-hologram {
+    animation: none;
+    transition: none;
+  }
+}
+
+
+/* ==========================================================================
+   19. Transition Utilities
+   ========================================================================== */
+
+/* ── .transition-all ────────────────────────────────────────────────────── */
+.transition-all {
+  transition:
+    color           var(--anim-duration-base) var(--ease-quantum),
+    background-color var(--anim-duration-base) var(--ease-quantum),
+    background      var(--anim-duration-base) var(--ease-quantum),
+    border-color    var(--anim-duration-base) var(--ease-quantum),
+    box-shadow      var(--anim-duration-base) var(--ease-quantum),
+    opacity         var(--anim-duration-base) var(--ease-quantum),
+    transform       var(--anim-duration-base) var(--ease-quantum),
+    filter          var(--anim-duration-base) var(--ease-quantum),
+    width           var(--anim-duration-base) var(--ease-quantum),
+    height          var(--anim-duration-base) var(--ease-quantum),
+    max-height      var(--anim-duration-base) var(--ease-quantum),
+    padding         var(--anim-duration-base) var(--ease-quantum),
+    margin          var(--anim-duration-base) var(--ease-quantum),
+    gap             var(--anim-duration-base) var(--ease-quantum),
+    stroke           var(--anim-duration-base) var(--ease-quantum),
+    stroke-opacity  var(--anim-duration-base) var(--ease-quantum),
+    fill            var(--anim-duration-base) var(--ease-quantum);
+  will-change: transform, opacity, box-shadow, filter;
+}
+
+/* ── .transition-glow ───────────────────────────────────────────────────── */
+.transition-glow {
+  transition:
+    box-shadow   600ms var(--ease-quantum),
+    filter       600ms var(--ease-quantum),
+    border-color 400ms var(--ease-quantum),
+    opacity      400ms var(--ease-quantum);
+  will-change: box-shadow, filter;
+}
+
+/* ── Reduced-motion override ────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .transition-all,
+  .transition-glow {
+    transition: none;
+  }
+}
+
+
+/* ==========================================================================
+   20. Hover Animation Classes
+   ========================================================================== */
+
+/* ── .hover-lift ────────────────────────────────────────────────────────── */
+.hover-lift {
+  transition:
+    transform  320ms var(--ease-bounce),
+    box-shadow 320ms var(--ease-quantum),
+    filter     320ms var(--ease-quantum);
+  will-change: transform, box-shadow, filter;
+}
+
+.hover-lift:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow:
+    0  8px 24px rgba(0, 0, 0, 0.35),
+    0  4px 10px rgba(0, 0, 0, 0.20),
+    0  0  20px rgba(124, 58, 237, 0.18);
+  filter: brightness(1.08);
+}
+
+.hover-lift:active {
+  transform: translateY(-2px) scale(1.00);
+  box-shadow:
+    0  4px 12px rgba(0, 0, 0, 0.28),
+    0  2px  6px rgba(0, 0, 0, 0.16);
+  filter: brightness(0.96);
+  transition-duration: 120ms;
+}
+
+/* ── .hover-glow-violet ─────────────────────────────────────────────────── */
+.hover-glow-violet {
+  transition:
+    box-shadow   400ms var(--ease-quantum),
+    border-color 400ms var(--ease-quantum),
+    filter       400ms var(--ease-quantum),
+    transform    300ms var(--ease-quantum);
+  will-change: box-shadow, filter, transform;
+}
+
+.hover-glow-violet:hover {
+  box-shadow:
+    0 0  8px 2px rgba(124, 58, 237, 0.55),
+    0 0 20px 4px rgba(124, 58, 237, 0.35),
+    0 0 40px 8px rgba(124, 58, 237, 0.18),
+    inset 0 0 10px rgba(167, 139, 250, 0.10);
+  border-color: var(--color-violet-light);
+  filter: brightness(1.10) saturate(1.25);
+  transform: translateY(-2px) scale(1.01);
+}
+
+.hover-glow-violet:active {
+  box-shadow:
+    0 0  4px 1px rgba(124, 58, 237, 0.45),
+    0 0 12px 3px rgba(124, 58, 237, 0.28);
+  filter: brightness(0.95) saturate(1.10);
+  transform: translateY(0px) scale(0.99);
+  transition-duration: 100ms;
+}
+
+/* ── .hover-glow-cyan ───────────────────────────────────────────────────── */
+.hover-glow-cyan {
+  transition:
+    box-shadow   400ms var(--ease-quantum),
+    border-color 400ms var(--ease-quantum),
+    filter       400ms var(--ease-quantum),
+    transform    300ms var(--ease-quantum);
+  will-change: box-shadow, filter, transform;
+}
+
+.hover-glow-cyan:hover {
+  box-shadow:
+    0 0  8px 2px rgba(6, 182, 212, 0.60),
+    0 0 20px 4px rgba(6, 182, 212, 0.38),
+    0 0 44px 10px rgba(6, 182, 212, 0.20),
+    inset 0 0 12px rgba(103, 232, 249, 0.12);
+  border-color: var(--color-cyan-light);
+  filter: brightness(1.12) saturate(1.30);
+  transform: translateY(-2px) scale(1.01);
+}
+
+.hover-glow-cyan:active {
+  box-shadow:
+    0 0  4px 1px rgba(6, 182, 212, 0.50),
+    0 0 14px 3px rgba(6, 182, 212, 0.30);
+  filter: brightness(0.96) saturate(1.12);
+  transform: translateY(0px) scale(0.99);
+  transition-duration: 100ms;
+}
+
+/* ── Reduced-motion override ────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .hover-lift,
+  .hover-glow-violet,
+  .hover-glow-cyan {
+    transition: none;
+  }
+
+  .hover-lift:hover,
+  .hover-glow-violet:hover,
+  .hover-glow-cyan:hover {
+    transform: none;
+    box-shadow: none;
+    filter: none;
+  }
+}
+
+
+/* ==========================================================================
+   Compound / Helper Animation Shorthands
+   These compose multiple keyframes for common multi-step UI behaviours.
+   ========================================================================== */
+
+/* Entrance animation for page sections */
+.section-enter {
+  animation: fadeInUp 0.65s var(--ease-quantum) both;
+}
+
+/* Stagger children (use nth-child delays via JS or manual classes) */
+.stagger-child-1  { animation-delay:  80ms; }
+.stagger-child-2  { animation-delay: 160ms; }
+.stagger-child-3  { animation-delay: 240ms; }
+.stagger-child-4  { animation-delay: 320ms; }
+.stagger-child-5  { animation-delay: 400ms; }
+.stagger-child-6  { animation-delay: 480ms; }
+.stagger-child-7  { animation-delay: 560ms; }
+.stagger-child-8  { animation-delay: 640ms; }
+.stagger-child-9  { animation-delay: 720ms; }
+.stagger-child-10 { animation-delay: 800ms; }
+
+/* Modal / dialog entrance */
+.dialog-enter {
+  animation: fadeInScale 0.45s var(--ease-bounce) both;
+}
+
+/* Shimmer loading skeleton */
+.skeleton {
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0.0)  0%,
+    rgba(255, 255, 255, 0.0) 20%,
+    rgba(255, 255, 255, 0.08) 40%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0.08) 60%,
+    rgba(255, 255, 255, 0.0) 80%,
+    rgba(255, 255, 255, 0.0)100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s var(--ease-pulse) infinite;
+}
+
+/* Live status dot */
+.status-live {
+  animation: heartbeat 1.6s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* Qubit ring glow */
+.qubit-ring {
+  animation: chakraRotate 10s linear infinite;
+}
+
+/* Bloch sphere */
+.bloch-sphere-indicator {
+  animation: blochSpin 6s linear infinite;
+}
+
+/* God-ray burst (one-shot — add class via JS) */
+.god-ray-burst {
+  animation: godRay 1.2s var(--ease-out-expo) forwards;
+  pointer-events: none;
+}
+
+/* Matrix rain column */
+.matrix-column {
+  animation: matrixRain 2.5s linear infinite;
+}
+
+/* Holographic panel */
+.holographic-panel {
+  animation: hologram 6s linear infinite;
+}
+
+/* Quantum glitch text */
+.glitch-text {
+  animation: glitchText 7s var(--ease-glitch) infinite;
+  position: relative;
+}
+
+/* Waveform bar (apply to each bar with stagger-delay) */
+.waveform-bar {
+  animation: waveform 1.2s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+}
+
+/* Orbital electron */
+.orbital-electron {
+  animation: orbitalPath 4s linear infinite;
+  transform-origin: 0 0;
+}
+
+/* Data-stream background overlay */
+.data-stream-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(6, 182, 212, 0.03) 2px,
+      rgba(6, 182, 212, 0.03) 4px
+    );
+  background-size: 100% 200%;
+  animation: dataStream 12s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── END OF animations.css ─────────────────────────────────────────────── */
